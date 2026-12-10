@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application — Semaine Claire · Cadence</title>
+  <meta name="description" content="Organise ta semaine directement dans ton navigateur : trois priorités, créneaux quotidiens, chronomètre Pomodoro 25/5, parking à distractions et bilan hebdomadaire. Stockage 100 % local.">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="canonical" href="https://semaineclaire-website.github.io/semaine-claire-cadence/app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Semaine Claire Cadence">
+  <meta property="og:url" content="https://semaineclaire-website.github.io/semaine-claire-cadence/app/">
+  <meta property="og:title" content="Application interactive — Semaine Claire · Cadence">
+  <meta property="og:description" content="Tableau de bord hebdomadaire local, sans compte et utilisable hors ligne.">
+  <meta property="og:image" content="https://semaineclaire-website.github.io/semaine-claire-cadence/assets/img/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu-app">Aller au tableau de bord</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../" aria-label="Semaine Claire — Accueil">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#1D4ED8"/>
+          <rect x="7.5" y="8" width="17" height="3" rx="1.5" fill="#FFFFFF"/>
+          <rect x="7.5" y="14.5" width="12.5" height="2.6" rx="1.3" fill="#DCE6FF"/>
+          <rect x="7.5" y="20.5" width="9" height="2.6" rx="1.3" fill="#DCE6FF"/>
+          <circle cx="22.5" cy="21.8" r="2.2" fill="#FFFFFF"/>
+        </svg>
+        <span>Semaine Claire</span>
+        <span class="brand-tag">app locale · aucun compte</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="../">Accueil</a></li>
+          <li><a href="../methode/">La méthode</a></li>
+          <li><a href="./" aria-current="page">Application</a></li>
+          <li><a href="../carnets/">Les carnets</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu-app" class="app-shell">
+    <div class="container">
+      <!-- ============ EN-TÊTE & NAVIGATION SEMAINE ============ -->
+      <div class="app-topbar">
+        <div class="app-title-group">
+          <h1 id="app-htitle">Ma semaine d'un seul coup d'œil</h1>
+          <p id="app-hsub">Dix minutes le dimanche, deux minutes le soir. Données enregistrées uniquement dans ce navigateur.</p>
+        </div>
+
+        <div class="week-controls" role="group" aria-label="Navigation entre les semaines">
+          <button class="week-nav-btn" id="week-prev" type="button" title="Semaine précédente" aria-label="Aller à la semaine précédente">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+          </button>
+          <div class="week-current-label" aria-live="polite">
+            <strong id="week-num">Semaine —</strong>
+            <span id="week-range">—</span>
+          </div>
+          <button class="week-nav-btn" id="week-next" type="button" title="Semaine suivante" aria-label="Aller à la semaine suivante">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </button>
+          <button class="today-btn" id="week-today" type="button" title="Revenir à la semaine actuelle">Cette semaine</button>
+        </div>
+      </div>
+
+      <!-- ============ BARRE DE PROGRESSION & OUTIL BRAIN DUMP ============ -->
+      <div class="progress-strip">
+        <div class="progress-info">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="week-progress-fill"></div>
+          </div>
+          <span id="week-progress-text" aria-live="polite">Aucun jour coché pour l'instant</span>
+        </div>
+
+        <div class="progress-actions">
+          <button class="btn btn--soft btn--sm" id="toggle-braindump" type="button" aria-expanded="false" aria-controls="braindump-drawer">
+            Vider ma tête (8 min)
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ TIROIR OPTIONNEL : BRAIN DUMP 8 MIN ============ -->
+      <section class="braindump-drawer" id="braindump-drawer" aria-labelledby="braindump-title" hidden>
+        <div class="braindump-head">
+          <div>
+            <p class="app-kicker">Règle du brain dump · une ligne = une chose · sans trier pendant qu'on écrit</p>
+            <h2 class="app-ctitle" id="braindump-title" style="margin-bottom:0">Vider la tête avant de choisir</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill pill--blue" id="dump-clock" style="font-variant-numeric:tabular-nums">08:00</span>
+            <button class="btn btn--sm btn--primary" id="dump-timer-btn" type="button">Lancer 8 min</button>
+            <button class="btn btn--sm" id="dump-timer-reset" type="button">Réinitialiser</button>
+            <button class="btn btn--sm btn--ghost" id="close-braindump" type="button" aria-label="Fermer l'espace Vider la tête">Fermer</button>
+          </div>
+        </div>
+
+        <div class="braindump-grid">
+          <div>
+            <label class="app-kicker" for="braindump-text" style="display:block;margin-bottom:6px">Tout ce qui me passe par la tête (sans filtre)</label>
+            <textarea class="app-textarea" id="braindump-text" placeholder="Écris tout ce qui tourne en boucle. Ensuite seulement, sélectionne tes 3 vraies priorités ci-dessous…"></textarea>
+          </div>
+          <div>
+            <label class="app-kicker" for="abandon-text" style="display:block;margin-bottom:6px">Ce que je choisis de ne pas faire cette semaine</label>
+            <textarea class="app-textarea" id="abandon-text" placeholder="Nommer explicitement ce qu'on reporte ou abandonne enlève la culpabilité."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TABLEAU DE BORD : OBJECTIF, ÉNERGIE & STRESS ============ -->
+      <section aria-label="État et objectif de la semaine">
+        <div class="app-grid-3">
+          <div class="app-card">
+            <p class="app-kicker">Une phrase, pas un roman</p>
+            <h2 class="app-ctitle">Objectif de la semaine</h2>
+            <div class="app-stack">
+              <input class="app-input" type="text" id="objectif" placeholder="ex. rendre le dossier d'histoire" aria-label="Objectif de la semaine">
+              <input class="app-input" type="text" id="pourquoi" placeholder="pourquoi c'est important pour moi…" aria-label="Pourquoi cet objectif est important">
+            </div>
+          </div>
+
+          <div class="app-card">
+            <p class="app-kicker">Aujourd'hui, de 1 à 5</p>
+            <h2 class="app-ctitle">Mon énergie</h2>
+            <div class="scale-group" id="energie" role="group" aria-label="Niveau d'énergie de 1 à 5"></div>
+            <div class="scale-labels" aria-hidden="true">
+              <span>à plat</span><span>moyen</span><span>à fond</span>
+            </div>
+            <div style="margin-top:10px">
+              <label class="sr-only" for="sommeil">Qualité et durée du sommeil la nuit dernière</label>
+              <select class="app-select" id="sommeil">
+                <option value="">Nuit dernière…</option>
+                <option value="moins de 6 h">moins de 6 h</option>
+                <option value="6 h">6 h</option>
+                <option value="7 h">7 h</option>
+                <option value="8 h">8 h</option>
+                <option value="9 h et plus">9 h et plus</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="app-card">
+            <p class="app-kicker">1 = calme · 5 = débordé</p>
+            <h2 class="app-ctitle">Mon stress</h2>
+            <div class="scale-group scale-group--warm" id="stress" role="group" aria-label="Niveau de stress de 1 à 5"></div>
+            <div class="scale-labels" aria-hidden="true">
+              <span>calme</span><span>trop</span>
+            </div>
+            <div style="margin-top:10px">
+              <input class="app-input" type="text" id="pese" placeholder="Ce qui me pèse…" aria-label="Ce qui me pèse actuellement">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LES 3 PRIORITÉS DE LA SEMAINE ============ -->
+      <section aria-labelledby="sec-prios">
+        <div class="section-label-row">
+          <h2 id="sec-prios">Mes 3 priorités de la semaine</h2>
+          <span>Si tout est prioritaire, rien ne l'est</span>
+        </div>
+        <div class="prios-grid" id="prios"></div>
+      </section>
+
+      <!-- ============ ORGANISATION QUOTIDIENNE (7 JOURS × 3 CRÉNEAUX) ============ -->
+      <section aria-labelledby="sec-jours">
+        <div class="section-label-row">
+          <h2 id="sec-jours">La semaine, jour par jour</h2>
+          <span>Un créneau vide est de la marge pour les imprévus et le repos</span>
+        </div>
+        <div class="week-board" id="week-grid"></div>
+      </section>
+
+      <!-- ============ CONCENTRATION POMODORO & PARKING À DISTRACTIONS ============ -->
+      <section aria-label="Séance de concentration et parking à distractions">
+        <div class="section-label-row">
+          <h2>Concentration &amp; séance de travail</h2>
+          <span>25 minutes d'attention calme · 5 minutes de pause</span>
+        </div>
+
+        <div class="app-split">
+          <div class="app-card">
+            <p class="app-kicker">25 min de travail · 5 min de pause · alternance auto</p>
+            <h3 class="app-ctitle">Chronomètre Pomodoro</h3>
+
+            <div class="pomodoro-box">
+              <div class="pomo-modes" role="group" aria-label="Mode du chronomètre">
+                <button class="pomo-mode-btn is-active" id="pomo-mode-work" type="button">Travail (25:00)</button>
+                <button class="pomo-mode-btn" id="pomo-mode-break" type="button">Pause (05:00)</button>
+              </div>
+
+              <div class="pomo-ring-wrap">
+                <svg class="pomo-ring" viewBox="0 0 158 158" aria-hidden="true">
+                  <circle class="pomo-ring-bg" cx="79" cy="79" r="70"/>
+                  <circle class="pomo-ring-fg" id="pomo-ring-fg" cx="79" cy="79" r="70"/>
+                </svg>
+                <div>
+                  <div class="pomo-state" id="pomo-state">Travail · 25 min</div>
+                  <div class="pomo-time" id="pomo-clock" aria-live="off">25:00</div>
+                </div>
+              </div>
+
+              <div class="pomo-controls">
+                <button class="btn btn--primary" id="pomo-start" type="button">Démarrer</button>
+                <button class="btn" id="pomo-pause" type="button" disabled>Pause</button>
+                <button class="btn" id="pomo-reset" type="button">Réinitialiser</button>
+              </div>
+
+              <div class="pomo-meta">
+                <span>Cycles terminés cette semaine : <b id="pomo-cycles">0</b></span>
+                <button class="sound-toggle" id="pomo-sound" type="button" aria-pressed="true">Son discret : activé</button>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label class="sr-only" for="intention">Mon intention pour cette séance</label>
+              <input class="app-input" type="text" id="intention" placeholder="Mon intention unique pour cette séance…">
+            </div>
+          </div>
+
+          <div class="app-card" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <div>
+                  <p class="app-kicker">Note l'idée, puis reviens à ta tâche</p>
+                  <h3 class="app-ctitle">Parking à distractions</h3>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn--sm btn--ghost" id="add-distraction" type="button" title="Ajouter une ligne">+ Ligne</button>
+                  <button class="btn btn--sm btn--ghost" id="clear-distractions" type="button" title="Vider les notes du parking">Vider</button>
+                </div>
+              </div>
+              <div class="line-inputs" id="distractions"></div>
+            </div>
+            <p style="margin:14px 0 0;font-size:12px;color:var(--muted)">
+              Chaque idée parasite écrite ici cesse d'occuper ta mémoire de travail : tu la retrouveras une fois le cycle terminé.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BILAN HEBDOMADAIRE ============ -->
+      <section aria-labelledby="sec-bilan">
+        <div class="section-label-row">
+          <h2 id="sec-bilan">Bilan hebdomadaire</h2>
+          <span>Cinq minutes le dimanche soir, honnêtement, sans se juger</span>
+        </div>
+
+        <div class="bilan-two">
+          <div class="bilan-box bilan-box--mint">
+            <h3>Ce qui a fonctionné</h3>
+            <p>Les habitudes ou créneaux à garder absolument</p>
+            <div class="line-inputs" id="marche"></div>
+          </div>
+
+          <div class="bilan-box bilan-box--warm">
+            <h3>Ce qui a bloqué</h3>
+            <p>Un constat factuel, sans chercher un coupable</p>
+            <div class="line-inputs" id="bloque"></div>
+          </div>
+        </div>
+
+        <div class="bilan-focus">
+          <p class="app-kicker">Une seule amélioration · petite · vérifiable</p>
+          <h3 class="app-ctitle" style="margin-bottom:9px">La seule chose que je change la semaine prochaine</h3>
+          <div class="app-stack">
+            <input class="app-input" type="text" id="changement" placeholder="Pas « être plus organisé » — plutôt « poser mon téléphone dans l'entrée à 18 h »" aria-label="L'unique amélioration choisie pour la semaine prochaine">
+            <input class="app-input" type="text" id="preuve" placeholder="Preuve concrète permettant de vérifier que c'est fait" aria-label="Preuve concrète permettant de vérifier cette amélioration">
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BARRE DE SAUVEGARDE & GESTION DES DONNÉES ============ -->
+      <div class="app-toolbar" role="region" aria-label="Sauvegarde et exportation des données">
+        <span class="pill pill--mint" id="save-pill" aria-live="polite">Enregistré localement</span>
+        <span style="font-size:12.5px;color:var(--muted)">Aucune donnée n'est envoyée sur Internet.</span>
+
+        <div class="app-toolbar-spacer"></div>
+
+        <button class="btn btn--sm" id="btn-print" type="button">Imprimer / PDF</button>
+        <button class="btn btn--sm" id="btn-export" type="button">Exporter (JSON)</button>
+        <button class="btn btn--sm" id="btn-import" type="button">Importer (JSON)</button>
+        <button class="btn btn--sm btn--danger" id="btn-clear-week" type="button">Effacer la semaine</button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+      </div>
+
+      <p style="margin-top:14px;font-size:12.5px;color:var(--muted)">
+        Une journée vide n'est pas un échec, c'est une information. Tu peux aussi utiliser le <a href="../carnets/#kit-interactif" style="color:var(--blue);font-weight:600">kit PDF remplissable</a> ou le <a href="../carnets/#carnet-imprimable" style="color:var(--blue);font-weight:600">carnet imprimable A4</a>.
+      </p>
+    </div>
+  </main>
+
+  <!-- ============ MODALE DE CONFIRMATION D'EFFACEMENT ============ -->
+  <div class="modal-backdrop" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title" hidden>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="clear-modal-title">Effacer cette semaine ?</h2>
+      </div>
+      <div class="modal-body" style="align-items:flex-start;background:var(--surface)">
+        <p style="margin:0 0 10px;font-size:14.5px;color:var(--body)">
+          Toutes les saisies de la semaine actuellement affichée seront réinitialisées. Les autres semaines enregistrées ne seront pas touchées.
+        </p>
+        <p style="margin:0;font-size:13px;color:var(--muted)">
+          Astuce : tu peux exporter une sauvegarde JSON avant d'effacer.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--sm" id="confirm-clear-no" type="button">Annuler</button>
+        <button class="btn btn--sm btn--danger" id="confirm-clear-yes" type="button">Oui, effacer la semaine</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NOTIFICATION TOAST DISCRÈTE ============ -->
+  <div class="toast-banner" id="app-toast" role="status" aria-live="polite" hidden>
+    <span id="app-toast-text"></span>
+    <button class="btn btn--sm" id="app-toast-undo" type="button" style="padding:4px 10px;font-size:12px" hidden>Annuler</button>
+  </div>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0">
+        <span>Semaine Claire · Cadence — Application locale compagnon des carnets A4.</span>
+        <span><a href="../methode/" style="color:var(--blue);font-weight:600">Revoir la méthode</a> · <a href="../carnets/" style="color:var(--blue);font-weight:600">Télécharger les carnets PDF</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

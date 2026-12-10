@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semaine Claire — Ta semaine, enfin en clair</title>
+  <meta name="description" content="Dix minutes le dimanche pour vider ta tête, choisir tes priorités et reprendre le contrôle de ta semaine. Application web locale, carnet imprimable A4 et kit PDF interactif.">
+  <meta name="theme-color" content="#1D4ED8">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Semaine Claire">
+  <meta property="og:title" content="Semaine Claire — Ta semaine, enfin en clair.">
+  <meta property="og:description" content="Dix minutes le dimanche pour vider ta tête, choisir tes priorités et reprendre le contrôle de ta semaine. Sans compte, hors ligne, données locales.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Semaine Claire — Ta semaine, enfin en clair.">
+  <meta name="twitter:description" content="Application web locale, carnet imprimable A4 et kit PDF remplissable pour organiser sa semaine avec clarté.">
+  <meta name="twitter:image" content="assets/img/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="./" aria-label="Semaine Claire — Accueil">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#1D4ED8"/>
+          <rect x="7.5" y="8" width="17" height="3" rx="1.5" fill="#FFFFFF"/>
+          <rect x="7.5" y="14.5" width="12.5" height="2.6" rx="1.3" fill="#DCE6FF"/>
+          <rect x="7.5" y="20.5" width="9" height="2.6" rx="1.3" fill="#DCE6FF"/>
+          <circle cx="22.5" cy="21.8" r="2.2" fill="#FFFFFF"/>
+        </svg>
+        <span>Semaine Claire</span>
+        <span class="brand-tag">organisation calme · sans compte</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="./" aria-current="page">Accueil</a></li>
+          <li><a href="methode/">La méthode</a></li>
+          <li><a href="app/">Application</a></li>
+          <li><a href="carnets/">Les carnets</a></li>
+          <li><a href="faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ============ HERO ============ -->
+    <section class="hero-home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Rituel d'organisation hebdomadaire</p>
+          <h1 class="h1" id="hero-title">Ta semaine, enfin en clair.</h1>
+          <p class="lead">
+            Dix minutes le dimanche pour vider ta tête, choisir tes priorités et reprendre le contrôle de ta semaine.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="app/">
+              Organiser ma semaine
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+              </svg>
+            </a>
+            <a class="btn btn--lg" href="carnets/">
+              Découvrir les carnets
+            </a>
+          </div>
+
+          <div class="hero-principles" aria-label="Engagements du projet">
+            <span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="7" width="10" height="7" rx="1.8"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>
+              </svg>
+              Aucun compte à créer
+            </span>
+            <span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 8.5l3.5 3.5 7.5-7.5"/>
+              </svg>
+              100 % stocké sur ton appareil
+            </span>
+            <span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/>
+              </svg>
+              Web, papier A4 ou PDF interactif
+            </span>
+          </div>
+        </div>
+
+        <!-- Véritable prévisualisation interactive du produit -->
+        <div class="product-showcase" aria-label="Aperçu réel des outils Semaine Claire">
+          <div class="showcase-bar">
+            <div class="showcase-tabs" role="tablist" aria-label="Choisir le support à prévisualiser">
+              <button class="showcase-tab" role="tab" type="button" id="tab-app" aria-selected="true" aria-controls="panel-app" tabindex="0">App web</button>
+              <button class="showcase-tab" role="tab" type="button" id="tab-kit" aria-selected="false" aria-controls="panel-kit" tabindex="-1">Kit PDF interactif</button>
+              <button class="showcase-tab" role="tab" type="button" id="tab-kdp" aria-selected="false" aria-controls="panel-kdp" tabindex="-1">Carnet papier</button>
+            </div>
+            <span class="showcase-status">Local · hors ligne</span>
+          </div>
+
+          <!-- Panneau 1 : Aperçu fidèle de l'application -->
+          <div class="showcase-panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app">
+            <div class="mini-app">
+              <div class="mini-app-head">
+                <div>
+                  <p class="mini-app-title">Ma semaine d'un seul coup d'œil</p>
+                  <p class="mini-app-sub" id="demo-progress-text">2/5 jours cochés</p>
+                </div>
+                <a class="btn btn--soft btn--sm" href="app/">Essayer en vrai</a>
+              </div>
+
+              <div class="mini-top-cards">
+                <div class="mini-box">
+                  <p class="mini-kicker">Objectif de la semaine</p>
+                  <p class="mini-goal">Rendre le dossier d'histoire terminé au propre</p>
+                  <p class="mini-why">Pour aborder le week-end l'esprit léger</p>
+                </div>
+                <div class="mini-box">
+                  <p class="mini-kicker">Énergie du jour</p>
+                  <div class="mini-dots" aria-label="Niveau d'énergie 4 sur 5">
+                    <span>1</span><span>2</span><span>3</span><span class="is-on">4</span><span>5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mini-prios">
+                <div class="mini-prio">
+                  <strong>Priorité 1</strong>
+                  <p>Rédiger la conclusion d'histoire</p>
+                  <em>2 min : ouvrir le plan et relire l'intro</em>
+                </div>
+                <div class="mini-prio">
+                  <strong>Priorité 2</strong>
+                  <p>Exercices maths chap. 4 (J-3)</p>
+                  <em>2 min : sortir la fiche d'erreurs</em>
+                </div>
+                <div class="mini-prio">
+                  <strong>Priorité 3</strong>
+                  <p>Fiche de lecture français</p>
+                  <em>2 min : noter 3 citations clés</em>
+                </div>
+              </div>
+
+              <div class="mini-days" aria-label="Extrait de l'organisation quotidienne">
+                <div class="mini-day-row">
+                  <span class="mini-day-badge"><b>L</b> Lundi</span>
+                  <span class="mini-day-slot">Soir · Plan + intro dossier d'histoire (25 min)</span>
+                  <button class="mini-check is-checked js-demo-check" type="button" aria-label="Cocher Lundi dans l'aperçu" aria-pressed="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.6l3.6 3.6L13.5 4.6"/></svg>
+                  </button>
+                </div>
+                <div class="mini-day-row">
+                  <span class="mini-day-badge"><b>M</b> Mardi</span>
+                  <span class="mini-day-slot">Soir · Maths sans le cours · 30 min (J-3)</span>
+                  <button class="mini-check is-checked js-demo-check" type="button" aria-label="Cocher Mardi dans l'aperçu" aria-pressed="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.6l3.6 3.6L13.5 4.6"/></svg>
+                  </button>
+                </div>
+                <div class="mini-day-row">
+                  <span class="mini-day-badge"><b>M</b> Mercredi</span>
+                  <span class="mini-day-slot">Après-midi · Conclusion dossier + relecture</span>
+                  <button class="mini-check js-demo-check" type="button" aria-label="Cocher Mercredi dans l'aperçu" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.6l3.6 3.6L13.5 4.6"/></svg>
+                  </button>
+                </div>
+                <div class="mini-day-row">
+                  <span class="mini-day-badge"><b>J</b> Jeudi</span>
+                  <span class="mini-day-slot">Soir · Relecture fiches maths 20 min (J-1)</span>
+                  <button class="mini-check js-demo-check" type="button" aria-label="Cocher Jeudi dans l'aperçu" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.6l3.6 3.6L13.5 4.6"/></svg>
+                  </button>
+                </div>
+                <div class="mini-day-row">
+                  <span class="mini-day-badge"><b>V</b> Vendredi</span>
+                  <span class="mini-day-slot">Soir · Fiche de lecture français · 1 cycle</span>
+                  <button class="mini-check js-demo-check" type="button" aria-label="Cocher Vendredi dans l'aperçu" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.6l3.6 3.6L13.5 4.6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panneau 2 : Vraie page du Kit PDF interactif -->
+          <div class="showcase-panel" id="panel-kit" role="tabpanel" aria-labelledby="tab-kit" hidden>
+            <div class="showcase-doc">
+              <div class="showcase-doc-frame">
+                <img src="assets/img/previews/kit/page-03.webp" width="595" height="842" alt="Page 03 du Kit A4 interactif Semaine Claire : Ma semaine d'un seul coup d'œil">
+              </div>
+              <div class="showcase-doc-info">
+                <span class="pill pill--blue" style="margin-bottom:10px">10 pages A4 interactives</span>
+                <h3>Kit A4 remplissable (v2)</h3>
+                <p>Chaque case, liste déroulante et zone de texte se remplit directement sur ordinateur ou tablette, avec onglets de navigation cliquables.</p>
+                <ul class="showcase-doc-list">
+                  <li>Tableau de bord &amp; brain dump</li>
+                  <li>3 priorités, créneaux &amp; révisions J-7 / J-3 / J-1</li>
+                  <li>Routine de séance, bilan &amp; relance</li>
+                </ul>
+                <a class="btn btn--soft btn--sm" href="carnets/#kit-interactif">Voir les 10 pages</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panneau 3 : Vraie page du Carnet imprimable KDP -->
+          <div class="showcase-panel" id="panel-kdp" role="tabpanel" aria-labelledby="tab-kdp" hidden>
+            <div class="showcase-doc">
+              <div class="showcase-doc-frame">
+                <img src="assets/img/previews/carnet/page-03.webp" width="595" height="842" alt="Page d'ouverture Semaine 1 du carnet imprimable A4 Semaine Claire">
+              </div>
+              <div class="showcase-doc-info">
+                <span class="pill" style="margin-bottom:10px">35 pages · 4 semaines</span>
+                <h3>Carnet imprimable A4</h3>
+                <p>Conçu pour l'écriture au crayon ou au stylo, avec contrastes nets, lignes apaisées et marges prévues pour classeur ou reliure.</p>
+                <ul class="showcase-doc-list">
+                  <li>Mode d'emploi complet en ouverture</li>
+                  <li>4 cycles hebdomadaires structurés (8 pages/semaine)</li>
+                  <li>Annexe récapitulative des 4 semaines</li>
+                </ul>
+                <a class="btn btn--soft btn--sm" href="carnets/#carnet-imprimable">Feuilleter le carnet</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRÉSENTATION DU CONCEPT (4 ÉTAPES) ============ -->
+    <section class="section" aria-labelledby="concept-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Le rituel en quatre gestes</p>
+            <h2 class="h2" id="concept-title">Un cerveau qui retient n'est pas un cerveau qui travaille.</h2>
+            <p class="lead">
+              Semaine Claire remplace les listes interminables par quatre gestes courts, dans le bon ordre : d'abord sortir tout ce qui encombre, puis décider calmement.
+            </p>
+          </div>
+          <a class="btn" href="methode/">Lire la méthode complète</a>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Étape 1 : VIDER -->
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">01 · VIDER</span>
+              <span class="step-time">8 min max</span>
+            </div>
+            <div class="step-graphic" aria-hidden="true">
+              <svg viewBox="0 0 220 86" fill="none">
+                <rect x="4" y="6" width="112" height="74" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <text x="13" y="22" font-size="8" font-weight="800" fill="#1D4ED8">01</text>
+                <rect x="27" y="17" width="76" height="5" rx="2.5" fill="#CBD5E1"/>
+                <text x="13" y="38" font-size="8" font-weight="800" fill="#1D4ED8">02</text>
+                <rect x="27" y="33" width="62" height="5" rx="2.5" fill="#CBD5E1"/>
+                <text x="13" y="54" font-size="8" font-weight="800" fill="#1D4ED8">03</text>
+                <rect x="27" y="49" width="80" height="5" rx="2.5" fill="#CBD5E1"/>
+                <text x="13" y="70" font-size="8" font-weight="800" fill="#1D4ED8">04</text>
+                <rect x="27" y="65" width="50" height="5" rx="2.5" fill="#E2E8F0"/>
+                <path d="M124 43h16m-4-4l4 4-4 4" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="148" y="10" width="66" height="19" rx="5" fill="#EEF3FF" stroke="#DCE6FF"/>
+                <rect x="156" y="17.5" width="38" height="4" rx="2" fill="#1D4ED8"/>
+                <rect x="148" y="33.5" width="66" height="19" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="156" y="41" width="44" height="4" rx="2" fill="#64748B"/>
+                <rect x="148" y="57" width="66" height="19" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="156" y="64.5" width="30" height="4" rx="2" fill="#94A3B8"/>
+              </svg>
+            </div>
+            <h3>Vider</h3>
+            <p>Sortir les pensées et les tâches de sa tête sans filtre ni ordre, puis les répartir en trois tas : maintenant, cette semaine, plus tard.</p>
+          </article>
+
+          <!-- Étape 2 : CHOISIR -->
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">02 · CHOISIR</span>
+              <span class="step-time">3 maximum</span>
+            </div>
+            <div class="step-graphic" aria-hidden="true">
+              <svg viewBox="0 0 220 86" fill="none">
+                <rect x="6" y="8" width="208" height="21" rx="6" fill="#EEF3FF" stroke="#DCE6FF"/>
+                <circle cx="18" cy="18.5" r="5" fill="#1D4ED8"/>
+                <rect x="30" y="16" width="96" height="5" rx="2.5" fill="#0F172A"/>
+                <rect x="158" y="14.5" width="46" height="8" rx="4" fill="#FEF6E7"/>
+                <rect x="6" y="33" width="208" height="21" rx="6" fill="#EEF3FF" stroke="#DCE6FF"/>
+                <circle cx="18" cy="43.5" r="5" fill="#1D4ED8"/>
+                <rect x="30" y="41" width="82" height="5" rx="2.5" fill="#0F172A"/>
+                <rect x="158" y="39.5" width="46" height="8" rx="4" fill="#FEF6E7"/>
+                <rect x="6" y="58" width="208" height="21" rx="6" fill="#EEF3FF" stroke="#DCE6FF"/>
+                <circle cx="18" cy="68.5" r="5" fill="#1D4ED8"/>
+                <rect x="30" y="66" width="108" height="5" rx="2.5" fill="#0F172A"/>
+                <rect x="158" y="64.5" width="46" height="8" rx="4" fill="#FEF6E7"/>
+              </svg>
+            </div>
+            <h3>Choisir</h3>
+            <p>Sélectionner trois priorités maximum — pas quatre — et définir pour chacune la toute première micro-étape de deux minutes.</p>
+          </article>
+
+          <!-- Étape 3 : PLACER -->
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">03 · PLACER</span>
+              <span class="step-time">Matin · AM · Soir</span>
+            </div>
+            <div class="step-graphic" aria-hidden="true">
+              <svg viewBox="0 0 220 86" fill="none">
+                <rect x="6" y="8" width="208" height="70" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <line x1="48" y1="8" x2="48" y2="78" stroke="#E2E8F0"/>
+                <line x1="104" y1="8" x2="104" y2="78" stroke="#E2E8F0"/>
+                <line x1="160" y1="8" x2="160" y2="78" stroke="#E2E8F0"/>
+                <line x1="6" y1="31" x2="214" y2="31" stroke="#E2E8F0"/>
+                <line x1="6" y1="54" x2="214" y2="54" stroke="#E2E8F0"/>
+                <text x="16" y="23" font-size="8.5" font-weight="700" fill="#475569">Lun.</text>
+                <rect x="110" y="14" width="44" height="11" rx="4" fill="#1D4ED8"/>
+                <text x="16" y="46" font-size="8.5" font-weight="700" fill="#475569">Mer.</text>
+                <rect x="54" y="37" width="44" height="11" rx="4" fill="#EEF3FF" stroke="#1D4ED8"/>
+                <text x="16" y="69" font-size="8.5" font-weight="700" fill="#475569">Ven.</text>
+                <rect x="166" y="60" width="42" height="11" rx="4" fill="#ECFAF3" stroke="#047857"/>
+              </svg>
+            </div>
+            <h3>Placer</h3>
+            <p>Réserver des créneaux concrets dans les sept jours tout en gardant des cases vides pour absorber les imprévus et le repos.</p>
+          </article>
+
+          <!-- Étape 4 : RÉVISER -->
+          <article class="step-card">
+            <div class="step-num-row">
+              <span class="step-num">04 · RÉVISER</span>
+              <span class="step-time">J-7 · J-3 · J-1 &amp; Bilan</span>
+            </div>
+            <div class="step-graphic" aria-hidden="true">
+              <svg viewBox="0 0 220 86" fill="none">
+                <line x1="24" y1="32" x2="196" y2="32" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="3 3"/>
+                <rect x="14" y="18" width="46" height="28" rx="7" fill="#EEF3FF" stroke="#1D4ED8"/>
+                <text x="37" y="35" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">J-7</text>
+                <rect x="87" y="18" width="46" height="28" rx="7" fill="#EEF3FF" stroke="#1D4ED8"/>
+                <text x="110" y="35" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">J-3</text>
+                <rect x="160" y="18" width="46" height="28" rx="7" fill="#1D4ED8"/>
+                <text x="183" y="35" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">J-1</text>
+                <rect x="28" y="56" width="164" height="20" rx="6" fill="#ECFAF3" stroke="#A7F3D0"/>
+                <text x="110" y="69" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">Dimanche : bilan 5 min + 1 ajustement</text>
+              </svg>
+            </div>
+            <h3>Réviser</h3>
+            <p>Espacer ses révisions (J-7, J-3, J-1) et faire le point chaque dimanche en cinq minutes pour ajuster la semaine suivante sans se juger.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRÉSENTATION DES TROIS RESSOURCES ============ -->
+    <section class="section section--surface" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Trois supports, une même méthode</p>
+          <h2 class="h2" id="resources-title">Choisis l'outil adapté à ta façon de travailler.</h2>
+          <p class="lead">
+            L'application web, le carnet papier et le kit PDF partagent exactement les mêmes repères. Tu peux en utiliser un seul ou passer librement de l'écran au papier.
+          </p>
+        </div>
+
+        <div class="resources-grid">
+          <!-- 1. L'application interactive -->
+          <article class="resource-card">
+            <div class="resource-preview" aria-hidden="true">
+              <svg viewBox="0 0 300 190" fill="none" style="width:100%;max-width:280px;border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.08)">
+                <rect width="300" height="190" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="0" y="0" width="300" height="26" rx="8" fill="#F4F7FC"/>
+                <circle cx="14" cy="13" r="4" fill="#1D4ED8"/>
+                <rect x="24" y="10" width="76" height="6" rx="3" fill="#0F172A"/>
+                <rect x="228" y="8" width="58" height="10" rx="5" fill="#ECFAF3"/>
+                <rect x="12" y="36" width="88" height="36" rx="6" fill="#F8FAFF" stroke="#E2E8F0"/>
+                <rect x="106" y="36" width="88" height="36" rx="6" fill="#F8FAFF" stroke="#E2E8F0"/>
+                <rect x="200" y="36" width="88" height="36" rx="6" fill="#F8FAFF" stroke="#E2E8F0"/>
+                <rect x="12" y="80" width="88" height="34" rx="6" fill="#EEF3FF"/>
+                <rect x="106" y="80" width="88" height="34" rx="6" fill="#EEF3FF"/>
+                <rect x="200" y="80" width="88" height="34" rx="6" fill="#EEF3FF"/>
+                <rect x="12" y="122" width="172" height="56" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="20" y="131" width="120" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="20" y="146" width="136" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="20" y="161" width="98" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="192" y="122" width="96" height="56" rx="6" fill="#F8FAFF" stroke="#E2E8F0"/>
+                <text x="240" y="151" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">25:00</text>
+                <rect x="213" y="158" width="54" height="12" rx="4" fill="#1D4ED8"/>
+              </svg>
+            </div>
+
+            <div class="resource-meta">
+              <span class="pill pill--blue">Navigateur · hors ligne</span>
+            </div>
+            <h3>L'application interactive</h3>
+            <p class="resource-desc">
+              Ton tableau de bord hebdomadaire directement dans le navigateur, prêt en une seconde, sans inscription.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Fonctionne directement dans le navigateur
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Enregistrement local séparé par semaine + export JSON
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Organisation hebdomadaire (7 jours, 3 créneaux)
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Chronomètre Pomodoro 25/5 &amp; parking à distractions
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Suivi des trois priorités, de l'énergie et bilans
+              </li>
+            </ul>
+            <a class="btn btn--primary" href="app/">Ouvrir l'application</a>
+          </article>
+
+          <!-- 2. Le carnet imprimable -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-stack">
+                <img src="assets/img/previews/carnet/page-01.webp" width="595" height="842" loading="lazy" alt="Couverture du carnet imprimable A4 Semaine Claire">
+                <img src="assets/img/previews/carnet/page-04.webp" width="595" height="842" loading="lazy" alt="Page intérieure du carnet imprimable A4 Semaine Claire">
+              </div>
+            </div>
+
+            <div class="resource-meta">
+              <span class="pill">PDF A4 · 35 pages</span>
+            </div>
+            <h3>Le carnet imprimable</h3>
+            <p class="resource-desc">
+              L'édition papier épurée pour réfléchir loin des écrans, cocher au crayon et visualiser un mois entier.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Format A4 prêt à imprimer à 100 % (classeur ou reliure)
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Quatre semaines complètes structurées pas à pas
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Utilisation sur papier apaisante et sans distraction
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Pages dédiées aux révisions J-7 / J-3 / J-1 et aux séances
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Bilans hebdomadaires, relances et synthèse 4 semaines
+              </li>
+            </ul>
+            <a class="btn" href="carnets/#carnet-imprimable">Découvrir le carnet</a>
+          </article>
+
+          <!-- 3. Le kit PDF interactif -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-stack">
+                <img src="assets/img/previews/kit/page-01.webp" width="595" height="842" loading="lazy" alt="Couverture du Kit A4 interactif v2 Semaine Claire">
+                <img src="assets/img/previews/kit/page-03.webp" width="595" height="842" loading="lazy" alt="Tableau de bord du Kit A4 interactif Semaine Claire">
+              </div>
+            </div>
+
+            <div class="resource-meta">
+              <span class="pill pill--mint">PDF A4 · 10 pages remplissables</span>
+            </div>
+            <h3>Le kit PDF interactif</h3>
+            <p class="resource-desc">
+              Un document PDF autonome doté de vrais champs interactifs et d'onglets cliquables, réutilisable chaque semaine.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Dix pages couvrant tout le cycle hebdomadaire
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Formulaires remplissables, listes et cases interactives
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Utilisation fluide sur ordinateur et tablette
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Navigation interne par onglets + bouton de réinitialisation
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+                Aucune impression obligatoire (imprimable si souhaité)
+              </li>
+            </ul>
+            <a class="btn" href="carnets/#kit-interactif">Découvrir le kit</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONFIDENTIALITÉ & SOBRIÉTÉ NUMÉRIQUE ============ -->
+    <section class="section section--tight" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--muted">Sobriété &amp; confidentialité</p>
+          <h2 class="h2" id="privacy-title">Ton organisation n'appartient qu'à toi.</h2>
+          <p class="lead">
+            Semaine Claire est conçu comme un carnet personnel : calme, indépendant et respectueux de ta vie privée par construction.
+          </p>
+        </div>
+
+        <div class="ethics-band">
+          <div class="ethics-item">
+            <div class="ethics-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/>
+              </svg>
+            </div>
+            <h3>Zéro compte</h3>
+            <p>Aucune inscription, aucun mot de passe à retenir, aucune adresse e-mail demandée.</p>
+          </div>
+
+          <div class="ethics-item">
+            <div class="ethics-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M7 12h6"/>
+              </svg>
+            </div>
+            <h3>Stockage local uniquement</h3>
+            <p>Tes objectifs, priorités et bilans restent dans le stockage local de ton navigateur ou dans tes fichiers PDF.</p>
+          </div>
+
+          <div class="ethics-item">
+            <div class="ethics-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="7"/><path d="M5 5l10 10"/>
+              </svg>
+            </div>
+            <h3>Aucun traceur</h3>
+            <p>Aucune publicité, aucun script d'analyse comportementale, polices hébergées directement avec le site.</p>
+          </div>
+
+          <div class="ethics-item">
+            <div class="ethics-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16.5h12"/>
+              </svg>
+            </div>
+            <h3>Données réversibles</h3>
+            <p>Exporte et réimporte tes semaines en un fichier JSON lisible quand tu veux changer d'appareil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="#1D4ED8"/>
+              <rect x="7.5" y="8" width="17" height="3" rx="1.5" fill="#FFFFFF"/>
+              <rect x="7.5" y="14.5" width="12.5" height="2.6" rx="1.3" fill="#DCE6FF"/>
+              <rect x="7.5" y="20.5" width="9" height="2.6" rx="1.3" fill="#DCE6FF"/>
+              <circle cx="22.5" cy="21.8" r="2.2" fill="#FFFFFF"/>
+            </svg>
+            <span>Semaine Claire</span>
+          </a>
+          <p class="footer-desc">
+            Une journée vide n'est pas un échec, c'est une information. Outil d'organisation hebdomadaire calme, local et sans compte.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="methode/">La méthode</a></li>
+            <li><a href="app/">Application web</a></li>
+            <li><a href="carnets/">Les carnets PDF</a></li>
+            <li><a href="faq/">Questions fréquentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Ressources directes</h3>
+          <ul>
+            <li><a href="app/">Ouvrir le semainier web</a></li>
+            <li><a href="documents/semaine-claire-kit-interactif-a4.pdf" download="Semaine Claire — Kit A4 interactif (v2).pdf">Télécharger le Kit interactif (PDF)</a></li>
+            <li><a href="documents/semaine-claire-carnet-imprimable-a4.pdf" download="Semaine Claire — Interieur KDP A4 (impression).pdf">Télécharger le Carnet A4 (PDF)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Principes</h3>
+          <ul>
+            <li><a href="faq/#confidentialite">Zéro collecte de données</a></li>
+            <li><a href="faq/#hors-ligne">Fonctionnement hors ligne</a></li>
+            <li><a href="carnets/#licence">Usage personnel &amp; licence</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Semaine Claire · Cadence — Application web &amp; carnets A4 compagnons.</span>
+        <span>Police Plus Jakarta Sans (SIL OFL 1.1) · Stockage 100 % local.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

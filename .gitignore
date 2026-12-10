@@ -1,0 +1,20 @@
+# Fichiers temporaires, caches et captures d'environnement
+uploads/
+.cache/
+.arena/
+.local/
+__pycache__/
+node_modules/
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Sécurité : ne jamais versionner d'identifiants ou variables d'environnement
+.env
+.env.*
+*.pem
+*.key
+.netrc
+.git-credentials
