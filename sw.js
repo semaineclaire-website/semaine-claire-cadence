@@ -1,7 +1,7 @@
 /* ==========================================================================
    SEMAINE CLAIRE — Service Worker (stratégie hors-ligne compatible GitHub Pages)
    ========================================================================== */
-var CACHE_NAME = "semaine-claire-v2";
+var CACHE_NAME = "semaine-claire-v3";
 
 var CORE_PATHS = [
   "./",

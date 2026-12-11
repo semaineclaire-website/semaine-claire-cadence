@@ -11,7 +11,7 @@
 2. **Le kit PDF interactif (`documents/semaine-claire-kit-interactif-a4.pdf`)** — 10 pages A4 remplissables, avec champs de formulaire et navigation interne.
 3. **Le carnet imprimable (`documents/semaine-claire-carnet-imprimable-a4.pdf`)** — 35 pages A4 pour quatre semaines, à imprimer à 100 % de l'échelle réelle.
 
-Aucun compte, aucun paiement, aucun formulaire, aucune publicité, aucun script tiers.
+Aucun compte, aucun paiement, aucun formulaire, aucune publicité, aucun script tiers. Contact public : <semaineclaire@gmail.com>.
 
 ---
 
@@ -53,7 +53,7 @@ Le site est **sans compte et sans serveur applicatif** :
 - **Données de planification** : objectifs, priorités, notes et bilans sont conservés dans `localStorage["semaineclaire.v1"]` du navigateur. Ils ne sont **pas envoyés automatiquement** à un serveur de Semaine Claire. Les exports JSON et les PDF téléchargés restent sur l'appareil.
 - **Stockage navigateur** : `localStorage` (données) et `Cache Storage` du Service Worker (pages et ressources pour le mode hors ligne). Aucun cookie, aucun `sessionStorage`, aucun `indexedDB`, aucun script tiers, aucun outil d'analyse, aucun pixel.
 - **Requêtes HTTP** : le chargement des pages, polices et PDF passe par **GitHub Pages**. L'hébergeur reçoit des données techniques (adresse IP, navigateur, horodatage, URL) et peut conserver des journaux d'accès pour la sécurité et le fonctionnement de son service, sous sa propre responsabilité. Le site ne prétend donc pas qu'aucune donnée n'est traitée : les données de planification restent locales, les journaux techniques relèvent de l'hébergeur.
-- **Aucun traitement RGPD sous la responsabilité de l'éditeur** à ce jour. La [politique de confidentialité](/confidentialite/) détaille ce point, les droits des personnes et les coordonnées de la CNIL.
+- **Un seul traitement RGPD** sous la responsabilité de l'éditeur : les courriels adressés volontairement à <semaineclaire@gmail.com> (finalité, base légale, destinataires, durée de trois ans, droits et CNIL détaillés dans la [politique de confidentialité](/confidentialite/)). Les données de planification, elles, ne quittent jamais le navigateur.
 
 Voir aussi : [cookies et traceurs](/cookies/) · [conditions d'utilisation](/conditions-utilisation/).
 
@@ -72,7 +72,16 @@ Quatre pages structurées, accessibles depuis le pied de page **et** le menu de 
 
 **Le site ne propose aucune vente en ligne** : aucune page de conditions générales de vente n'a donc été créée.
 
-> ⚠️ **Les mentions légales ne sont pas juridiquement finalisées.** L'identité, le statut (professionnel / non professionnel), le directeur de publication et les coordonnées de l'éditeur n'ont pas été transmis : ils sont signalés « À confirmer » dans la page, sans aucune donnée inventée. La liste précise figure en section 7 de `/mentions-legales/` et dans le rapport d'audit. Le régime d'anonymat de l'article **1-1, II** de la LCEN (anciennement article 6-III, avant la loi n° 2024-449 du 21 mai 2024) n'est applicable que si l'éditeur agit à titre non professionnel **et** a communiqué ses éléments d'identification à l'hébergeur.
+**Statut juridique : arrêté, sans point en attente.**
+
+L'éditeur est une **personne physique éditrice à titre non professionnel** : ni vente, ni publicité, ni service payant, ni collecte organisée de données. Le régime retenu est celui de l'**article 1-1, II de la LCEN** (anonymat des éditeurs non professionnels) :
+
+- **Publié** : nom, adresse et contact de l'hébergeur GitHub ; nature du service ; adresse de contact du public <semaineclaire@gmail.com>.
+- **Non publié** : nom et prénoms de l'éditeur, domicile, téléphone personnel, nom du directeur de publication — communiqués à l'hébergeur, tenu au secret professionnel, et accessibles à l'autorité judiciaire.
+- **Aucun numéro SIREN, SIRET ou TVA** : ce régime ne le requiert pas, l'éditeur n'étant pas immatriculé.
+- **Aucun numéro de téléphone** publié, ni pour l'éditeur ni pour l'hébergeur (GitHub n'en diffuse pas ; l'article 1-1, II ne l'exige pas).
+
+En cas de passage à une activité professionnelle, ce régime devra être abandonné et les mentions légales complétées avant toute activité commerciale.
 
 ---
 
@@ -132,18 +141,3 @@ git push origin main
 - **Typographie** : *Plus Jakarta Sans*, [SIL Open Font License 1.1](assets/fonts/OFL-LICENSE.txt). Aucune revendication sur les éléments appartenant à des tiers.
 
 ---
-
-## Informations restant à confirmer par l'éditeur
-
-1. Identité de l'éditeur (personne physique ou morale) et immatriculation éventuelle.
-2. Statut : édition à titre professionnel ou non professionnel.
-3. Nom du directeur de la publication.
-4. Adresse et numéro de téléphone de l'éditeur (ou choix motivé du régime d'anonymat).
-5. Moyen de contact réel, si l'éditeur souhaite en publier un.
-6. Numéro de téléphone de l'hébergeur (requis en régime de droit commun).
-7. En cas d'anonymat : preuve de la communication des éléments d'identification à GitHub.
-8. Identité du responsable de traitement à publier si un traitement RGPD est introduit à l'avenir.
-
-Ces éléments n'ont pas été inventés et aucune coordonnée privée n'a été publiée.
-
-*Dernière mise à jour : 10 décembre 2026.*
