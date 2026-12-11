@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cette page est introuvable. Retrouvez Semaine Claire · Cadence, son application de planning hebdomadaire et ses carnets A4.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://semaineclaire-website.github.io/semaine-claire-cadence/">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <title>Page introuvable — Semaine Claire · Cadence</title>
   <style>
     :root {
@@ -87,6 +91,16 @@
     a.btn-primary:hover {
       background: var(--blue-d);
     }
+    .legal-links {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .legal-links a { color: var(--muted); text-decoration: underline; }
+    .legal-links a:hover { color: var(--blue); }
   </style>
 </head>
 <body>
@@ -99,14 +113,26 @@
       <a class="btn" id="link-app" href="./app/">Ouvrir l'application</a>
     </div>
   </main>
+  <div class="legal-links" aria-label="Informations légales">
+      <a id="link-ml" href="./mentions-legales/">Mentions légales</a> ·
+      <a id="link-cf" href="./confidentialite/">Confidentialité</a> ·
+      <a id="link-ck" href="./cookies/">Cookies et traceurs</a> ·
+      <a id="link-cu" href="./conditions-utilisation/">Conditions d'utilisation</a>
+  </div>
   <script>
     (function () {
-      /* Détecte proprement la racine sur GitHub Pages (/nom-du-depot/) comme à la racine (/) */
-      var segs = location.pathname.split("/").filter(Boolean);
-      var isProjectPages = location.hostname.slice(-10) === ".github.io" && segs.length >= 1;
-      var root = isProjectPages ? "/" + segs[0] + "/" : "/";
+      /* La racine est déduite de l'URL canonique : fonctionne aussi bien sur
+         github.io que sur un serveur local servi dans un sous-répertoire. */
+      var canonical = document.querySelector('link[rel="canonical"]');
+      var root = canonical ? new URL(canonical.getAttribute("href")).pathname : "/";
+      if (root.charAt(root.length - 1) !== "/") root += "/";
       document.getElementById("link-home").href = root;
       document.getElementById("link-app").href = root + "app/";
+      var legal = { "link-ml": "mentions-legales/", "link-cf": "confidentialite/",
+                    "link-ck": "cookies/", "link-cu": "conditions-utilisation/" };
+      Object.keys(legal).forEach(function (id) {
+        document.getElementById(id).href = root + legal[id];
+      });
     })();
   </script>
 </body>

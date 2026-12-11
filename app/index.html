@@ -3,18 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Application — Semaine Claire · Cadence</title>
-  <meta name="description" content="Organise ta semaine directement dans ton navigateur : trois priorités, créneaux quotidiens, chronomètre Pomodoro 25/5, parking à distractions et bilan hebdomadaire. Stockage 100 % local.">
-  <meta name="theme-color" content="#1D4ED8">
+  <title>Application de planning hebdomadaire — Semaine Claire · Cadence</title>
+  <meta name="description" content="Application de planning hebdomadaire sans compte : trois priorités, grille des 7 jours, Pomodoro 25/5, parking à distractions, bilan et export JSON. Données conservées dans le navigateur.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://semaineclaire-website.github.io/semaine-claire-cadence/app/">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="author" content="Semaine Claire · Cadence">
 
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Semaine Claire Cadence">
+  <meta property="og:site_name" content="Semaine Claire · Cadence">
+  <meta property="og:title" content="Application de planning hebdomadaire — Semaine Claire · Cadence">
+  <meta property="og:description" content="Un tableau de bord hebdomadaire local pour gérer tes priorités, tes créneaux et tes sessions Pomodoro, avec sauvegarde dans le navigateur.">
   <meta property="og:url" content="https://semaineclaire-website.github.io/semaine-claire-cadence/app/">
-  <meta property="og:title" content="Application interactive — Semaine Claire · Cadence">
-  <meta property="og:description" content="Tableau de bord hebdomadaire local, sans compte et utilisable hors ligne.">
   <meta property="og:image" content="https://semaineclaire-website.github.io/semaine-claire-cadence/assets/img/og-image.png">
+  <meta property="og:image:secure_url" content="https://semaineclaire-website.github.io/semaine-claire-cadence/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Semaine Claire · Cadence — organisation hebdomadaire calme">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Application de planning hebdomadaire — Semaine Claire · Cadence">
+  <meta name="twitter:description" content="Un tableau de bord hebdomadaire local pour gérer tes priorités, tes créneaux et tes sessions Pomodoro, avec sauvegarde dans le navigateur.">
+  <meta name="twitter:image" content="https://semaineclaire-website.github.io/semaine-claire-cadence/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Semaine Claire · Cadence — organisation hebdomadaire calme">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Semaine Claire · Cadence", "applicationCategory": "ProductivityApplication", "operatingSystem": "Navigateur web", "url": "https://semaineclaire-website.github.io/semaine-claire-cadence/app/", "description": "Application de planning hebdomadaire sans compte : trois priorités, grille des 7 jours, Pomodoro 25/5, parking à distractions, bilan et export JSON. Données conservées dans le navigateur.", "inLanguage": "fr", "isAccessibleForFree": true}</script>
+
+
 
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -53,6 +72,15 @@
           <li><a href="../carnets/">Les carnets</a></li>
           <li><a href="../faq/">FAQ</a></li>
         </ul>
+              <div class="nav-legal">
+          <p class="nav-legal-title">Informations légales</p>
+          <ul>
+          <li><a href="../mentions-legales/">Mentions légales</a></li>
+          <li><a href="../confidentialite/">Confidentialité</a></li>
+          <li><a href="../cookies/">Cookies et traceurs</a></li>
+          <li><a href="../conditions-utilisation/">Conditions d'utilisation</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
   </header>
@@ -290,7 +318,7 @@
       <!-- ============ BARRE DE SAUVEGARDE & GESTION DES DONNÉES ============ -->
       <div class="app-toolbar" role="region" aria-label="Sauvegarde et exportation des données">
         <span class="pill pill--mint" id="save-pill" aria-live="polite">Enregistré localement</span>
-        <span style="font-size:12.5px;color:var(--muted)">Aucune donnée n'est envoyée sur Internet.</span>
+        <span style="font-size:12.5px;color:var(--muted)">Aucune donnée de planification n'est envoyée à un serveur ; le chargement de la page passe par l'hébergeur.</span>
 
         <div class="app-toolbar-spacer"></div>
 
@@ -335,11 +363,59 @@
   </div>
 
   <!-- ============ PIED DE PAGE ============ -->
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0">
-        <span>Semaine Claire · Cadence — Application locale compagnon des carnets A4.</span>
-        <span><a href="../methode/" style="color:var(--blue);font-weight:600">Revoir la méthode</a> · <a href="../carnets/" style="color:var(--blue);font-weight:600">Télécharger les carnets PDF</a></span>
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href=".././" aria-label="Semaine Claire · Cadence — Accueil">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="#1D4ED8"/>
+              <rect x="7.5" y="8" width="17" height="3" rx="1.5" fill="#FFFFFF"/>
+              <rect x="7.5" y="14.5" width="12.5" height="2.6" rx="1.3" fill="#DCE6FF"/>
+              <rect x="7.5" y="20.5" width="9" height="2.6" rx="1.3" fill="#DCE6FF"/>
+              <circle cx="22.5" cy="21.8" r="2.2" fill="#FFFFFF"/>
+            </svg>
+            <span>Semaine Claire</span>
+          </a>
+          <p class="footer-desc">
+            Outil d'organisation hebdomadaire calme et sans compte : tes données de planification restent dans ton navigateur.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href=".././">Accueil</a></li>
+            <li><a href="../methode/">La méthode</a></li>
+            <li><a href="../app/">Application web</a></li>
+            <li><a href="../carnets/">Les carnets PDF</a></li>
+            <li><a href="../faq/">Questions fréquentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Ressources directes</h3>
+          <ul>
+            <li><a href="../app/">Ouvrir le semainier web</a></li>
+            <li><a href="../documents/semaine-claire-kit-interactif-a4.pdf" download="Semaine Claire — Kit A4 interactif (v2).pdf">Télécharger le Kit interactif (PDF)</a></li>
+            <li><a href="../documents/semaine-claire-carnet-imprimable-a4.pdf" download="Semaine Claire — Interieur KDP A4 (impression).pdf">Télécharger le Carnet A4 (PDF)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Informations légales</h3>
+          <ul>
+            <li><a href="../mentions-legales/">Mentions légales</a></li>
+            <li><a href="../confidentialite/">Confidentialité</a></li>
+            <li><a href="../cookies/">Cookies et traceurs</a></li>
+            <li><a href="../conditions-utilisation/">Conditions d'utilisation &amp; licence</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Semaine Claire · Cadence — Application web &amp; carnets A4 compagnons.</span>
+        <span>Police Plus Jakarta Sans (SIL OFL 1.1) · Données de planification conservées dans le navigateur.</span>
       </div>
     </div>
   </footer>

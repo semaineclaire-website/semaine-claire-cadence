@@ -1,7 +1,7 @@
 {
   "name": "Semaine Claire · Cadence",
   "short_name": "Semaine Claire",
-  "description": "Dix minutes le dimanche pour vider ta tête, choisir trois priorités et reprendre le contrôle de ta semaine.",
+  "description": "Organisation hebdomadaire calme : planning, priorités, Pomodoro 25/5 et carnets A4, sans compte.",
   "lang": "fr",
   "start_url": "./app/",
   "scope": "./",
@@ -25,5 +25,10 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "id": "./",
+  "categories": [
+    "productivity",
+    "lifestyle"
   ]
 }

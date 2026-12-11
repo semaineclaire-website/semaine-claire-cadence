@@ -2789,6 +2789,281 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
+   NAVIGATION LÉGALE (menu mobile / tablette)
+   ========================================================================== */
+.nav-legal {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .nav-legal {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+
+  .nav-legal-title {
+    margin: 0 0 6px;
+    padding: 0 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .nav-legal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-legal a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
+  }
+
+  .nav-legal a:hover,
+  .nav-legal a[aria-current="page"] {
+    color: var(--blue);
+    background: var(--blue-s);
+  }
+}
+
+/* ==========================================================================
+   ESPACE JURIDIQUE — pages d'information
+   ========================================================================== */
+.legal-hero {
+  background: var(--band);
+  border-bottom: 1px solid var(--line);
+  padding: 58px 0 34px;
+}
+
+.legal-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.legal-hero h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.legal-intro {
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--body);
+  margin: 0 0 18px;
+}
+
+.legal-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.legal-meta a { color: var(--blue); }
+
+.legal-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 0 84px;
+}
+
+.legal-toc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 38px;
+  box-shadow: var(--shadow-xs);
+}
+
+.legal-toc h2 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.legal-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+
+.legal-toc a {
+  font-size: 14px;
+  color: var(--blue);
+}
+
+.legal-toc a:hover { text-decoration: underline; }
+
+.legal-section {
+  margin: 0 0 40px;
+  scroll-margin-top: calc(var(--nav-h) + 18px);
+}
+
+.legal-section h2 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-section h3 {
+  font-size: 16px;
+  color: var(--ink);
+  margin: 22px 0 10px;
+}
+
+.legal-section p,
+.legal-section li {
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.legal-section p { margin: 0 0 14px; }
+.legal-section ul { padding-left: 20px; margin: 0 0 16px; }
+.legal-section li { margin-bottom: 6px; }
+
+.legal-section a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-section a:hover { color: var(--blue-d); }
+
+.legal-section code {
+  background: var(--blue-s);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+
+.legal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.legal-card p:last-child,
+.legal-card ul:last-child { margin-bottom: 0; }
+
+.legal-notice {
+  border-left: 3px solid var(--warm-accent);
+  background: var(--warm-s);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 22px;
+}
+
+.legal-notice h2 {
+  border: 0;
+  padding: 0;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.legal-notice p { margin: 0; }
+
+.legal-todo {
+  display: inline-block;
+  background: var(--warm-s);
+  border: 1px solid var(--warm-l);
+  color: var(--warm);
+  border-radius: 6px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.legal-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 8px 0 18px;
+  font-size: 14px;
+}
+
+.legal-table th,
+.legal-table td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.legal-table th {
+  background: var(--blue-s);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.legal-table td { color: var(--body); }
+
+.legal-quote {
+  margin: 0 0 18px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-s);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  margin-top: 8px;
+}
+
+.legal-nav a[aria-current="page"] {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-s);
+}
+
+@media (max-width: 640px) {
+  .legal-hero { padding: 38px 0 26px; }
+  .legal-wrap { padding: 30px 0 60px; }
+  .legal-toc ul { grid-template-columns: 1fr; }
+  .legal-table { font-size: 13px; }
+  .legal-table th,
+  .legal-table td { padding: 8px; }
+}
+
+/* ==========================================================================
    IMPRESSION A4 PROPRE (@media print)
    ========================================================================== */
 @media print {

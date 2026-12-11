@@ -1,0 +1,5 @@
+# Semaine Claire · Cadence — site statique public
+User-agent: *
+Allow: /
+
+Sitemap: https://semaineclaire-website.github.io/semaine-claire-cadence/sitemap.xml
